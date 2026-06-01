@@ -9,6 +9,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// Route publik untuk menampilkan detail artikel
+Route::get('/berita/{slug}', [App\Http\Controllers\ArticleController::class, 'show'])->name('articles.show');
+
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
