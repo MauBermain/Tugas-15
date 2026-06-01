@@ -14,7 +14,11 @@ Auth::routes();
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 // Route Group Middleware Auth untuk bagian backend Admin
-Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth'])->group(function () {
+    // Redirect /dashboard to /admin/dashboard
+    Route::redirect('/dashboard', '/admin/dashboard');
+    
+    Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.dashboard', [
             'users' => \App\Models\User::count(),
@@ -26,4 +30,5 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::resource('users', App\Http\Controllers\Admin\UserController::class)->except(['show']);
     Route::resource('categories', App\Http\Controllers\Admin\CategoryController::class)->except(['show']);
     Route::resource('articles', App\Http\Controllers\Admin\ArticleController::class)->except(['show']);
+    });
 });
