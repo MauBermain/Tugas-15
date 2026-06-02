@@ -81,6 +81,14 @@
                 </a>
             </li>
 
+            <!-- Nav Item: Tag -->
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.tags.index') }}">
+                    <i class="fas fa-fw fa-hashtag"></i>
+                    <span>Tag</span>
+                </a>
+            </li>
+
             <!-- Nav Item: Pengguna -->
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('admin.users.index') }}">

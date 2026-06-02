@@ -27,11 +27,13 @@ Route::middleware(['auth'])->group(function () {
             'users' => \App\Models\User::count(),
             'categories' => Category::count(),
             'articles' => Article::count(),
+            'recentArticles' => Article::with(['category', 'author'])->orderBy('created_at', 'desc')->limit(5)->get(),
         ]);
     })->name('dashboard');
 
     Route::resource('users', App\Http\Controllers\Admin\UserController::class)->except(['show']);
     Route::resource('categories', App\Http\Controllers\Admin\CategoryController::class)->except(['show']);
     Route::resource('articles', App\Http\Controllers\Admin\ArticleController::class)->except(['show']);
+    Route::resource('tags', App\Http\Controllers\Admin\TagController::class)->except(['show']);
     });
 });

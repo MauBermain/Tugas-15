@@ -56,4 +56,59 @@
             </div>
         </div>
     </div>
+
+    <!-- Berita Terbaru -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-primary">Berita Terbaru</h6>
+                    <a href="{{ route('admin.articles.index') }}" class="btn btn-sm btn-primary">Lihat Semua</a>
+                </div>
+                <div class="card-body">
+                    @if($recentArticles->isEmpty())
+                        <p class="text-muted text-center">Belum ada berita. <a href="{{ route('admin.articles.create') }}">Buat berita baru</a></p>
+                    @else
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th>Judul</th>
+                                        <th>Kategori</th>
+                                        <th>Penulis</th>
+                                        <th>Tanggal</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($recentArticles as $article)
+                                        <tr>
+                                            <td>
+                                                <strong>{{ $article->title }}</strong>
+                                                <br>
+                                                <small class="text-muted">{{ Str::limit($article->excerpt, 50) }}</small>
+                                            </td>
+                                            <td>
+                                                <span class="badge badge-secondary">{{ $article->category->name }}</span>
+                                            </td>
+                                            <td>{{ $article->author->name }}</td>
+                                            <td>{{ $article->created_at->format('d M Y H:i') }}</td>
+                                            <td>
+                                                <a href="{{ route('admin.articles.edit', $article) }}" class="btn btn-sm btn-warning" title="Edit">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <a href="{{ route('articles.show', $article->slug) }}" class="btn btn-sm btn-info" title="Lihat" target="_blank">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
